@@ -1863,6 +1863,17 @@ function test_AddEscrow_Reverts_ForEOA() public {
 layout: center
 ---
 
+# Hands-on
+
+1. Find stablecoin token to use on Sepolia
+1. Find stablecoin faucet on Sepolia
+1. Deploy Escrow on Sepolia
+1. Back neighbour's escrow
+
+---
+layout: center
+---
+
 ## Take-home
 
 1. Run `forge test` in `code/`

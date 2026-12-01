@@ -29,9 +29,13 @@ Complete [`PREREQS.md`](./PREREQS.md) **before Lesson 4**: a fresh MetaMask wall
 | #  | Lesson | Tool focus | Practice / deliverable |
 | -- | ------ | ---------- | ---------------------- |
 | 1  | [Blockchain fundamentals: the building blocks](./01-fundamentals/) | — | Hash a file, observe the avalanche |
+| 2  | [Why Ethereum, and the mental model](./02-why-ethereum/) | MetaMask | Funded Sepolia wallet |
 | 3  | [Your first smart contract in Remix](./03-first-contract-remix/) | Remix | `Counter` deployed to Sepolia |
 | 4  | [Going local with Foundry](./04-foundry-local/) | forge / cast / anvil | `Counter` on local anvil |
 | 5  | [Solidity deep dive](./05-solidity-deep-dive/) | Solidity | The `Escrow` running example |
+| 6  | [Testing with Foundry](./06-testing-foundry/) | forge test | Green test suite + gas report |
+| 7  | [Security](./07-security/) | forge + OpenZeppelin | Exploit & patch re-entrancy |
+| 8  | [Token standards (ERC-20 / ERC-721)](./08-token-standards/) | OpenZeppelin | Deploy a standard token |
 
 ---
 
@@ -46,6 +50,18 @@ Assemble the primitives a blockchain is made of, *before* touching Ethereum: cry
 **Practice:** hash a file with `sha256sum`, change one character, and watch the digest change completely.
 
 **Take-home:** confirm the avalanche effect on a file of your own, answer *"if a block header commits to a Merkle root, why can't anyone quietly edit an old transaction?"*, and go search for the "zoo" of consensus mechanisms beyond PoW and PoS.
+
+## Lesson 2 — What is Ethereum, and the mental model
+
+**Tool focus:** MetaMask · **Mode:** theory-forward + one hands-on moment
+
+Give developers the conceptual foundation *before* any tooling: a blockchain as a replicated state machine with economic finality. Everyone leaves with a funded testnet wallet.
+
+**Outcomes** — attendees can describe accounts vs contracts, transactions, blocks, and gas; explain the EVM as a shared "world computer"; situate Ethereum against Bitcoin and traditional backends; and safely operate a wallet + read a block explorer.
+
+**Practice:** install MetaMask, add Sepolia, get test ETH, find your address on the explorer.
+
+**Take-home:** send test ETH to a neighbor, find the tx, and answer *"what did you actually pay for?"*
 
 ## Lesson 3 — Your first smart contract in Remix
 
@@ -84,6 +100,42 @@ Move beyond toy contracts and start the **running example**. Introduce mappings,
 **Practice:** complete the `Escrow` starter, deploy to anvil, pledge from two accounts, and watch `totalPledged` and `Pledged` events.
 
 **Take-home:** add an owner-only `setGoalReachedMessage(string)` — tested next lesson.
+
+## Lesson 6 — Testing with Foundry
+
+**Tool focus:** `forge test` · **Mode:** live-along, local Foundry
+
+Establish test-driven habits with Solidity-native `forge test`. In an immutable, adversarial environment, tests are how you find the bug before it's on-chain forever.
+
+**Outcomes** — write/run tests and read `-vvv` traces; use `setUp`, `assertEq`, and the `vm` cheatcodes (`prank`, `deal`, `expectRevert`, `expectEmit`); test both happy and revert paths; produce and read a gas report.
+
+**Practice:** run the `Escrow` suite, then deliberately break the contract and watch a test go red.
+
+**Take-home:** reach full coverage of your `Escrow` (including `setGoalReachedMessage`) with at least one test that fails if the `goal` check is removed.
+
+## Lesson 7 — Security *(the priority lesson)*
+
+**Tool focus:** forge + OpenZeppelin · **Mode:** live exploit + fix
+
+Make the danger visceral: run a **working re-entrancy exploit** that drains a contract, fix it two independent ways, and prove the attack now fails. Survey the other vulnerability classes.
+
+**Outcomes** — explain re-entrancy and recognise the vulnerable pattern; exploit it and prove the drain with a test; fix via Checks-Effects-Interactions and a `nonReentrant` guard; name the other big classes (access control, unchecked calls, push-vs-pull, oracle/front-running).
+
+**Practice:** run the exploit test against `VulnerableEscrow` (it passes = drains), switch to `SafeEscrow` (it reverts).
+
+**Take-home:** the **honeypot challenge** — find the trap by reading external calls and prove it with a test, without losing test funds.
+
+## Lesson 8 — Token standards (ERC-20 / ERC-721)
+
+**Tool focus:** OpenZeppelin · **Mode:** live-along, local Foundry
+
+Understand what a token *standard* is and why standards make Ethereum composable. Implement a real ERC-20 by inheriting OpenZeppelin's audited base; preview ERC-721.
+
+**Outcomes** — explain the ERC-20 interface and why compliance = instant ecosystem support; build a token by inheriting OpenZeppelin and adding only policy; explain the `approve` / `transferFrom` allowance pattern; recognise ERC-721 as the "unique instead of fungible" variant.
+
+**Practice:** deploy `CampaignToken` to anvil, mint/transfer via `cast`, and import it into MetaMask.
+
+**Take-home:** deploy `CampaignToken` to Sepolia and import to MetaMask. Stretch: deploy `BackerBadge` (NFT) and view it.
 
 ---
 

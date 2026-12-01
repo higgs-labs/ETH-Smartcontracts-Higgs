@@ -175,6 +175,14 @@ src: ./slides-cons.md
 ---
 
 ---
+src: ./slides-utxo.md
+---
+
+---
+src: ./slides-gas.md
+---
+
+---
 layout: center
 ---
 

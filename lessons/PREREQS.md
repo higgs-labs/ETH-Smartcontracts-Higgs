@@ -9,6 +9,7 @@ installation.
 
 | When | What | Where |
 | ---- | ---- | ----- |
+| Before Lesson 2 | Browser wallet (MetaMask + Sepolia + test ETH) | [`02-why-ethereum/PREREQS.md`](./02-why-ethereum/PREREQS.md) |
 | Before Lesson 4 | Node.js, Foundry, code editor (+ Codespaces fallback) | [`04-foundry-local/PREREQS.md`](./04-foundry-local/PREREQS.md) |
 
 > If any step fails and you can't fix it before class, use the
