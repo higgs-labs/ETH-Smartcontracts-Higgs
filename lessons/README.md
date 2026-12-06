@@ -47,6 +47,7 @@ working, demoable increment with no orphaned code.
 | 6  | [Testing with Foundry](./06-testing-foundry/) | forge test | Write a test suite |
 | 7  | [Security](./07-security/) | forge + OpenZeppelin | Exploit & patch |
 | 8  | [Token standards (ERC-20 / ERC-721)](./08-token-standards/) | OpenZeppelin | Deploy a token |
+| 9  | [Deployment and scripting](./09-deployment-scripting/) | forge script / cast | Deploy + verify on Sepolia |
 
 ## Before you start
 

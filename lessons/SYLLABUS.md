@@ -36,6 +36,7 @@ Complete [`PREREQS.md`](./PREREQS.md) **before Lesson 4**: a fresh MetaMask wall
 | 6  | [Testing with Foundry](./06-testing-foundry/) | forge test | Green test suite + gas report |
 | 7  | [Security](./07-security/) | forge + OpenZeppelin | Exploit & patch re-entrancy |
 | 8  | [Token standards (ERC-20 / ERC-721)](./08-token-standards/) | OpenZeppelin | Deploy a standard token |
+| 9  | [Deployment and scripting](./09-deployment-scripting/) | forge script / cast | Verified contract on Sepolia |
 
 ---
 
@@ -136,6 +137,16 @@ Understand what a token *standard* is and why standards make Ethereum composable
 **Practice:** deploy `CampaignToken` to anvil, mint/transfer via `cast`, and import it into MetaMask.
 
 **Take-home:** deploy `CampaignToken` to Sepolia and import to MetaMask. Stretch: deploy `BackerBadge` (NFT) and view it.
+
+## Lesson 9 — Deployment and scripting
+
+**Tool focus:** `forge script` / `cast` · **Mode:** live-along, local → Sepolia
+
+Go from a local chain to a public one, the right way: repeatable deploy scripts, safe key management, constructor args, source verification, and live interaction. Produces the address Lesson 10 targets.
+
+**Outcomes** — write a `forge script` deploy that reads env config; manage keys safely (encrypted keystore, `.env` in `.gitignore`, test wallet); deploy with `--broadcast` and verify with `--verify`; read/write a live contract via `cast`.
+
+**Practice / take-home:** deploy your `Escrow` (or `CampaignToken`) to Sepolia, verify it, read state via `cast`, and **bring the verified address to Lesson 10.**
 
 ---
 
