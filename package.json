@@ -20,7 +20,8 @@
     "dev:lesson06": "slidev ./lessons/06-testing-foundry/slides.md",
     "dev:lesson07": "slidev ./lessons/07-security/slides.md",
     "dev:lesson08": "slidev ./lessons/08-token-standards/slides.md",
-    "dev:lesson09": "slidev ./lessons/09-deployment-scripting/slides.md"
+    "dev:lesson09": "slidev ./lessons/09-deployment-scripting/slides.md",
+    "dev:lesson10": "slidev ./lessons/10-dapp-frontend/slides.md"
   },
   "devDependencies": {
     "@shikijs/magic-move": "4.6.0",

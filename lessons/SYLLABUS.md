@@ -37,6 +37,7 @@ Complete [`PREREQS.md`](./PREREQS.md) **before Lesson 4**: a fresh MetaMask wall
 | 7  | [Security](./07-security/) | forge + OpenZeppelin | Exploit & patch re-entrancy |
 | 8  | [Token standards (ERC-20 / ERC-721)](./08-token-standards/) | OpenZeppelin | Deploy a standard token |
 | 9  | [Deployment and scripting](./09-deployment-scripting/) | forge script / cast | Verified contract on Sepolia |
+| 10 | [Minimal dApp front-end](./10-dapp-frontend/) | Vite + viem | A shipped dApp |
 
 ---
 
@@ -147,6 +148,18 @@ Go from a local chain to a public one, the right way: repeatable deploy scripts,
 **Outcomes** — write a `forge script` deploy that reads env config; manage keys safely (encrypted keystore, `.env` in `.gitignore`, test wallet); deploy with `--broadcast` and verify with `--verify`; read/write a live contract via `cast`.
 
 **Practice / take-home:** deploy your `Escrow` (or `CampaignToken`) to Sepolia, verify it, read state via `cast`, and **bring the verified address to Lesson 10.**
+
+## Lesson 10 — Minimal dApp front-end
+
+**Tool focus:** Vite + viem · **Mode:** live-along, TypeScript
+
+The headline outcome: **everyone ships a dApp.** Build a minimal Vite + viem SPA that connects a wallet, reads contract state, sends a pledge, and reacts to events live.
+
+**Outcomes** — explain the roles of an RPC provider, the ABI, and a wallet; read state with a viem public client; send a transaction with a wallet client and wait for the receipt; subscribe to contract events and update the UI.
+
+**Practice:** run the app, connect MetaMask (Sepolia), pledge, and watch `totalPledged` update live.
+
+**Take-home:** show "your pledge" via the `pledges(address)` getter. Stretch: a live feed of recent `Pledged` events.
 
 ---
 

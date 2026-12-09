@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Campaign dApp</title>
+    <style>
+      body { font-family: system-ui, sans-serif; max-width: 32rem; margin: 3rem auto; padding: 0 1rem; }
+      button { padding: 0.5rem 1rem; font-size: 1rem; cursor: pointer; }
+      button:disabled { opacity: 0.5; cursor: not-allowed; }
+      input { padding: 0.5rem; font-size: 1rem; width: 8rem; }
+      .card { border: 1px solid #ddd; border-radius: 8px; padding: 1rem 1.5rem; margin: 1rem 0; }
+      code, #account { font-family: ui-monospace, monospace; word-break: break-all; }
+      #status { min-height: 1.5rem; color: #555; }
+    </style>
+  </head>
+  <body>
+    <h1>Crowdfunding Campaign</h1>
+
+    <div class="card">
+      <p>Token: <code id="token">…</code></p>
+      <p>Goal: <span id="goal">…</span></p>
+      <p>Pledged so far: <span id="total">…</span></p>
+    </div>
+
+    <div class="card">
+      <button id="connect">Connect wallet</button>
+      <p>Connected: <span id="account">not connected</span></p>
+    </div>
+
+    <div class="card">
+      <input id="amount" type="text" placeholder="0.01" value="0.01" />
+      <button id="pledge" disabled>Pledge</button>
+    </div>
+
+    <p id="status"></p>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

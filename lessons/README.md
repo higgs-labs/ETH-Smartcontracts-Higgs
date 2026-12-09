@@ -48,6 +48,7 @@ working, demoable increment with no orphaned code.
 | 7  | [Security](./07-security/) | forge + OpenZeppelin | Exploit & patch |
 | 8  | [Token standards (ERC-20 / ERC-721)](./08-token-standards/) | OpenZeppelin | Deploy a token |
 | 9  | [Deployment and scripting](./09-deployment-scripting/) | forge script / cast | Deploy + verify on Sepolia |
+| 10 | [Minimal dApp front-end](./10-dapp-frontend/) | Vite + viem | Ship a dApp |
 
 ## Before you start
 
