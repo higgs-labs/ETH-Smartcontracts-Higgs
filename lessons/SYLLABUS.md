@@ -161,6 +161,16 @@ The headline outcome: **everyone ships a dApp.** Build a minimal Vite + viem SPA
 
 **Take-home:** show "your pledge" via the `pledges(address)` getter. Stretch: a live feed of recent `Pledged` events.
 
+## Lesson 11 — Capstone, ecosystem & what's next
+
+**Tool focus:** — · **Mode:** guided capstone + tour
+
+Consolidate everything into a small **capstone** each attendee can demo, then give the full-stack-literacy overview: L2s/rollups, oracles, upgradeability, the responsibility of shipping immutable code, and a concrete learning roadmap.
+
+**Outcomes** — assemble contract + tests + verified deployment + front-end into one working dApp; explain rollups/L2s, oracles, and upgradeable proxies at a high level and when to use them; articulate the ethics of immutable, money-handling code; name concrete next steps.
+
+**Practice:** finalize the capstone (contract + tests + verified Sepolia deploy + viem front-end) and, if time allows, give a 60–90 second demo.
+
 ---
 
 ## Per-lesson layout
